@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Promises 🌻✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --night-blue: #1a2a6c;
+            --sunflower-yellow: #ffc300;
+            --soft-cream: #fdf0d5;
+            --sunset-orange: #f2709c;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); /* Midnight sky gradient */
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Starry Background & Sunflowers */
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        
+        .floating {
+            position: absolute;
+            animation: float linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Pinterest Style Envelope Card */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 35px 25px;
+            border-radius: 25px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .envelope-icon {
+            font-size: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .envelope-icon:hover { transform: scale(1.1) rotate(-5deg); }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--sunflower-yellow);
+            font-size: 2.5rem;
+            margin: 15px 0;
+        }
+
+        .promise-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--soft-cream);
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .highlight {
+            color: var(--sunflower-yellow);
+            font-weight: bold;
+        }
+
+        .music-btn {
+            background: var(--sunflower-yellow);
+            color: #0f2027;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Playfair Display';
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 195, 0, 0.3);
+        }
+
+        .hidden-letter { display: none; animation: slideUp 1s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/07/Rainy-Afternoon-Lofi-Chill.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="bg-canvas"></div>
+
+    <div class="card">
+        <div id="closedView">
+            <div class="envelope-icon" onclick="openLetter()">✉️🌻</div>
+            <h1>A Promise for You</h1>
+            <p>Click the envelope to unlock our late-night vows.</p>
+        </div>
+
+        <div id="openedView" class="hidden-letter">
+            <h1>Promises Under the Stars 🌻</h1>
+            
+            <div class="promise-text">
+                Just like <span class="highlight">sunflowers</span> follow the sun, I promise to follow you through every sunrise and sunset. <br><br>
+                
+                I promise you endless <span class="highlight">late-night gedis</span>, with our favorite playlist on full blast and the windows down. 🚗💨<br><br>
+                
+                And since we're both <span class="highlight">sweetooths</span>, I promise to always save the last bite of dessert for you (even if it's my favorite!). 🍦🍰
+            </div>
+
+            <p style="font-family: 'Dancing Script'; font-size: 1.5rem;">Happy Promise Day, My Person! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('closedView').style.display = 'none';
+            document.getElementById('openedView').style.display = 'block';
+            document.getElementById('bgMusic').play();
+            startFloatingElements();
+        }
+
+        function startFloatingElements() {
+            const container = document.getElementById('bg-canvas');
+            const items = ['🌻', '✨', '☁️', '🍦', '🚗', '💛'];
+            
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('floating');
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                container.appendChild(el);
+                
+                setTimeout(() => el.remove(), 6000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
